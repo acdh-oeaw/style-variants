@@ -26,8 +26,7 @@ type Merge<T extends Array<object>> = T extends [infer First, ...infer Rest]
 			? MergeTwo<First, Merge<Rest>>
 			: First
 		: never
-	: // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-		{};
+	: {};
 
 type Variants = Record<string, Record<string, ClassValue>>;
 
@@ -45,7 +44,7 @@ interface Config<T extends Variants> {
 type Func<T extends Variants> = (props: Partial<Schema<T>> & ClassNameProps) => string;
 
 export type GetVariantProps<T extends Func<Variants>> = T extends (
-	props: infer P & ClassNameProps,
+	props: (infer P) & ClassNameProps,
 ) => string
 	? P
 	: never;
@@ -95,7 +94,6 @@ export function compose<T extends NonEmptyArray<Func<Variants>>>(
 ): (props: Partial<Merge<{ [K in keyof T]: GetVariantProps<T[K]> }>> & ClassNameProps) => string {
 	return ({ class: _class, className: _className, ...props }) => {
 		const classNames = inputs.map((func) => {
-			// eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-explicit-any
 			return func(props as any);
 		});
 

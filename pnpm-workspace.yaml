@@ -1,6 +1,5 @@
 allowBuilds:
-  esbuild: true
-  simple-git-hooks: true
+  lefthook: true
 
 engineStrict: true
 
