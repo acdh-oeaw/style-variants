@@ -3,7 +3,7 @@ import { expectTypeOf } from "expect-type";
 import { suite } from "uvu";
 import * as assert from "uvu/assert";
 
-import { compose, type GetVariantProps, styles } from "./index.js";
+import { compose, type GetVariantProps, styles } from "./index.ts";
 
 const test = suite("styles");
 
