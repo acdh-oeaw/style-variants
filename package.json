@@ -15,10 +15,20 @@
 	],
 	"sideEffects": false,
 	"engines": {
-		"node": ">=22",
-		"pnpm": "9.x"
+		"node": ">=22"
 	},
-	"packageManager": "pnpm@9.10.0",
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^12.29.0",
+			"onFail": "download"
+		},
+		"runtime": {
+			"name": "node",
+			"version": "26.x",
+			"onFail": "download"
+		}
+	},
 	"scripts": {
 		"build": "tsup",
 		"changeset:add": "changeset add",
